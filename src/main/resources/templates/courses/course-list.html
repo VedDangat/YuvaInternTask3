@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | Yuva Student Portal</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img th:src="@{/images/logo.png}" alt="Yuva Logo" width="45">
+            <span>YUVA PORTAL</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a th:href="@{/dashboard}" class="nav-link">
+                <span>🏠</span> Dashboard
+            </a>
+
+            <a th:href="@{/students}" class="nav-link">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a th:href="@{/courses}" class="nav-link active">
+                <span>📚</span> Courses
+            </a>
+
+            <a th:href="@{/results}" class="nav-link">
+                <span>📊</span> Results
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="nav-link logout-btn">
+                    <span>🚪</span> Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2>Course Management</h2>
+                <p>Manage all available courses</p>
+            </div>
+
+            <a th:href="@{/courses/add}" class="btn btn-primary">
+                + Add New Course
+            </a>
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-card">
+            <div>
+                <h2>Explore Courses 📚</h2>
+                <p>
+                    Manage courses, update course information
+                    and maintain your academic programs.
+                </p>
+            </div>
+
+            <img th:src="@{/images/course-illustration.png}"
+                 alt="Course Illustration"
+                 width="150">
+        </section>
+
+
+        <!-- Success Message -->
+        <div class="alert alert-success"
+             th:if="${successMessage}"
+             th:text="${successMessage}">
+        </div>
+
+
+        <!-- Course Table -->
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h3>All Courses</h3>
+                    <p>Complete list of registered courses</p>
+                </div>
+
+                <span class="badge badge-primary"
+                      th:text="${#lists.size(courses)} + ' Courses'">
+                </span>
+            </div>
+
+
+            <!-- Search -->
+            <div class="search-box">
+                <input type="text"
+                       id="courseSearch"
+                       placeholder="Search courses..."
+                       onkeyup="searchTable('courseSearch', 'courseTable')">
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="data-table" id="courseTable">
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Course Name</th>
+                        <th>Course Code</th>
+                        <th>Duration</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="course : ${courses}">
+
+                        <td th:text="${course.id}"></td>
+
+                        <td>
+                            <strong th:text="${course.courseName}"></strong>
+                        </td>
+
+                        <td>
+                            <span class="badge badge-primary"
+                                  th:text="${course.courseCode}">
+                            </span>
+                        </td>
+
+                        <td th:text="${course.duration}"></td>
+
+                        <td th:text="${course.description}"></td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a th:href="@{/courses/edit/{id}(id=${course.id})}"
+                                   class="btn btn-sm btn-secondary">
+                                    Edit
+                                </a>
+
+                                <form th:action="@{/courses/delete/{id}(id=${course.id})}"
+                                      method="post"
+                                      onsubmit="return confirmDelete(event, 'course');">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+
+                    <!-- Empty State -->
+                    <tr th:if="${#lists.isEmpty(courses)}">
+                        <td colspan="6">
+
+                            <div class="empty-state">
+
+                                <img th:src="@{/images/empty-state.png}"
+                                     alt="No Courses"
+                                     width="160">
+
+                                <h3>No Courses Found</h3>
+
+                                <p>
+                                    Start by adding your first course.
+                                </p>
+
+                                <a th:href="@{/courses/add}"
+                                   class="btn btn-primary">
+                                    + Add Course
+                                </a>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>© 2026 Yuva Student Management Portal. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>

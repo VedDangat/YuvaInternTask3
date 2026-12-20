@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Yuva Student Portal</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img th:src="@{/images/logo.png}"
+                 alt="Yuva Logo"
+                 width="45">
+
+            <span>YUVA PORTAL</span>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a th:href="@{/dashboard}" class="nav-link active">
+                <span>🏠</span> Dashboard
+            </a>
+
+            <a th:href="@{/students}" class="nav-link">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a th:href="@{/courses}" class="nav-link">
+                <span>📚</span> Courses
+            </a>
+
+            <a th:href="@{/results}" class="nav-link">
+                <span>📊</span> Results
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <form th:action="@{/logout}" method="post">
+
+                <button type="submit" class="nav-link logout-btn">
+                    <span>🚪</span> Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+
+                <h2>Dashboard</h2>
+
+                <p>Welcome to your student management portal</p>
+
+            </div>
+
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">
+                    A
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Portal Admin</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Card -->
+        <section class="welcome-card">
+
+            <div>
+
+                <h2>
+                    Welcome Back, Admin! 👋
+                </h2>
+
+                <p>
+                    Here's an overview of your student management
+                    system. Manage students, courses and academic
+                    results from one place.
+                </p>
+
+                <a th:href="@{/students/add}" class="btn btn-primary">
+                    + Register New Student
+                </a>
+
+            </div>
+
+
+            <img th:src="@{/images/dashboard-illustration.png}"
+                 alt="Dashboard Illustration"
+                 width="190">
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+
+            <!-- Total Students -->
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    👨‍🎓
+                </div>
+
+                <div>
+
+                    <p>Total Students</p>
+
+                    <h2 th:text="${totalStudents != null ? totalStudents : 0}">
+                        0
+                    </h2>
+
+                    <small>Registered students</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Total Courses -->
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📚
+                </div>
+
+                <div>
+
+                    <p>Total Courses</p>
+
+                    <h2 th:text="${totalCourses != null ? totalCourses : 0}">
+                        0
+                    </h2>
+
+                    <small>Available courses</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Total Results -->
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📊
+                </div>
+
+                <div>
+
+                    <p>Total Results</p>
+
+                    <h2 th:text="${totalResults != null ? totalResults : 0}">
+                        0
+                    </h2>
+
+                    <small>Academic records</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Portal Status -->
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🛡️
+                </div>
+
+                <div>
+
+                    <p>Portal Status</p>
+
+                    <h2>Active</h2>
+
+                    <small>System operational</small>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- Quick Actions -->
+        <section class="content-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h3>Quick Actions</h3>
+
+                    <p>Frequently used portal operations</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions-grid">
+
+
+                <a th:href="@{/students/add}" class="quick-action-card">
+
+                    <div class="quick-action-icon">
+                        👨‍🎓
+                    </div>
+
+                    <h3>Add Student</h3>
+
+                    <p>Register a new student</p>
+
+                    <span>Get Started →</span>
+
+                </a>
+
+
+                <a th:href="@{/students}" class="quick-action-card">
+
+                    <div class="quick-action-icon">
+                        👥
+                    </div>
+
+                    <h3>Manage Students</h3>
+
+                    <p>View and update student records</p>
+
+                    <span>View Students →</span>
+
+                </a>
+
+
+                <a th:href="@{/courses/add}" class="quick-action-card">
+
+                    <div class="quick-action-icon">
+                        📚
+                    </div>
+
+                    <h3>Add Course</h3>
+
+                    <p>Create a new academic course</p>
+
+                    <span>Add Course →</span>
+
+                </a>
+
+
+                <a th:href="@{/results/add}" class="quick-action-card">
+
+                    <div class="quick-action-icon">
+                        📊
+                    </div>
+
+                    <h3>Add Result</h3>
+
+                    <p>Enter student examination marks</p>
+
+                    <span>Add Result →</span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- Module Overview -->
+        <section class="content-card">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h3>Portal Modules</h3>
+
+                    <p>Access all major management sections</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="module-grid">
+
+
+                <div class="module-card">
+
+                    <img th:src="@{/images/student-illustration.png}"
+                         alt="Student Module"
+                         width="100">
+
+                    <h3>Student Management</h3>
+
+                    <p>
+                        Maintain student profiles and personal details.
+                    </p>
+
+                    <a th:href="@{/students}" class="btn btn-secondary">
+                        Open Module
+                    </a>
+
+                </div>
+
+
+                <div class="module-card">
+
+                    <img th:src="@{/images/course-illustration.png}"
+                         alt="Course Module"
+                         width="100">
+
+                    <h3>Course Management</h3>
+
+                    <p>
+                        Manage academic courses and course details.
+                    </p>
+
+                    <a th:href="@{/courses}" class="btn btn-secondary">
+                        Open Module
+                    </a>
+
+                </div>
+
+
+                <div class="module-card">
+
+                    <img th:src="@{/images/result-illustration.png}"
+                         alt="Result Module"
+                         width="100">
+
+                    <h3>Result Management</h3>
+
+                    <p>
+                        Track marks, grades and student performance.
+                    </p>
+
+                    <a th:href="@{/results}" class="btn btn-secondary">
+                        Open Module
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>
+                © 2026 Yuva Student Management Portal.
+                All Rights Reserved.
+            </p>
+
+            <p>
+                Designed for efficient academic management.
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>

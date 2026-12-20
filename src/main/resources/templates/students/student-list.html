@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Students | Yuva Student Portal</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img th:src="@{/images/logo.png}" alt="Yuva Logo" width="45">
+            <span>YUVA PORTAL</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a th:href="@{/dashboard}" class="nav-link">
+                <span>🏠</span> Dashboard
+            </a>
+
+            <a th:href="@{/students}" class="nav-link active">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a th:href="@{/courses}" class="nav-link">
+                <span>📚</span> Courses
+            </a>
+
+            <a th:href="@{/results}" class="nav-link">
+                <span>📊</span> Results
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <form th:action="@{/logout}" method="post">
+
+                <button type="submit" class="nav-link logout-btn">
+                    <span>🚪</span> Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h2>Student Management</h2>
+                <p>Manage all registered students</p>
+            </div>
+
+            <a th:href="@{/students/add}" class="btn btn-primary">
+                + Add New Student
+            </a>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-card">
+
+            <div>
+
+                <h2>Student Directory 👨‍🎓</h2>
+
+                <p>
+                    View, manage and maintain student information
+                    from one centralized dashboard.
+                </p>
+
+            </div>
+
+            <img th:src="@{/images/student-illustration.png}"
+                 alt="Student Illustration"
+                 width="150">
+
+        </section>
+
+
+        <!-- Success Message -->
+        <div class="alert alert-success"
+             th:if="${successMessage}"
+             th:text="${successMessage}">
+        </div>
+
+
+        <!-- Error Message -->
+        <div class="alert alert-danger"
+             th:if="${errorMessage}"
+             th:text="${errorMessage}">
+        </div>
+
+
+        <!-- Student Table -->
+        <section class="content-card">
+
+            <div class="section-header">
+
+                <div>
+                    <h3>All Students</h3>
+                    <p>Complete list of registered students</p>
+                </div>
+
+                <span class="badge badge-primary"
+                      th:text="${#lists.size(students)} + ' Students'">
+                </span>
+
+            </div>
+
+
+            <!-- Search Form -->
+            <form th:action="@{/students}" method="get" class="search-box">
+
+                <input type="text"
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Search by student name or email...">
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+                <a th:href="@{/students}" class="btn btn-secondary">
+                    Reset
+                </a>
+
+            </form>
+
+
+            <div class="table-responsive">
+
+                <table class="data-table">
+
+                    <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    <tr th:each="student : ${students}">
+
+                        <td th:text="${student.id}"></td>
+
+                        <td>
+
+                            <div class="student-info">
+
+                                <img th:src="@{/images/default-avatar.png}"
+                                     alt="Student Avatar"
+                                     width="38"
+                                     height="38">
+
+                                <strong th:text="${student.name}"></strong>
+
+                            </div>
+
+                        </td>
+
+                        <td th:text="${student.email}"></td>
+
+                        <td th:text="${student.phone}"></td>
+
+                        <td th:text="${student.age}"></td>
+
+                        <td th:text="${student.gender}"></td>
+
+                        <td th:text="${student.address}"></td>
+
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <a th:href="@{/students/edit/{id}(id=${student.id})}"
+                                   class="btn btn-sm btn-secondary">
+                                    Edit
+                                </a>
+
+
+                                <form th:action="@{/students/delete/{id}(id=${student.id})}"
+                                      method="post"
+                                      onsubmit="return confirmDelete(event, 'student');">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- Empty State -->
+                    <tr th:if="${#lists.isEmpty(students)}">
+
+                        <td colspan="8">
+
+                            <div class="empty-state">
+
+                                <img th:src="@{/images/empty-state.png}"
+                                     alt="No Students"
+                                     width="160">
+
+                                <h3>No Students Found</h3>
+
+                                <p>
+                                    There are no student records available.
+                                    Add your first student to get started.
+                                </p>
+
+                                <a th:href="@{/students/add}"
+                                   class="btn btn-primary">
+                                    + Add Student
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>
+                © 2026 Yuva Student Management Portal.
+                All Rights Reserved.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>
