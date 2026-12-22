@@ -1,78 +1,68 @@
-# Yuva Student Management Portal
+# EDUSPHERE – Student Management Portal
 
-A web-based Student Management Portal developed as part of Yuva Internship Task 3. The application helps administrators manage student information, courses, and academic results through a simple and user-friendly dashboard.
+A web-based Student Management Portal developed using Java, Spring Boot, Spring MVC, Thymeleaf and MySQL. EDUSPHERE helps administrators manage student records, courses and academic results through a clean and responsive interface.
 
 ## Project Overview
 
-The Yuva Student Management Portal is designed to simplify academic record management. It provides a centralized platform where an administrator can securely log in and perform student, course, and result management operations.
+EDUSPHERE is designed to simplify academic record management by providing a centralized platform for managing student information, course details and examination results.
 
-The application uses Spring Boot for backend development, Thymeleaf for server-side page rendering, and MySQL for database management.
+The project also includes a structured Testing and Quality Assurance phase to evaluate application functionality, reliability, security and maintainability.
 
-## Technologies Used
-
-### Backend
-- Java 26
-- Spring Boot
-- Spring MVC
-- Spring Data JPA
-- Hibernate
-- Spring Security
-
-### Frontend
-- HTML5
-- CSS3
-- JavaScript
-- Thymeleaf
-
-### Database
-- MySQL
-
-### Development Tools
-- IntelliJ IDEA
-- Apache Maven
-- MySQL Workbench
-- Git and GitHub
-
-## Features
+## Key Features
 
 ### 1. Admin Authentication
 - Secure administrator login.
 - Password encryption using BCrypt.
-- Session-based authentication.
+- Protected application pages.
 - Logout functionality.
 
 ### 2. Student Management
 - Add new student records.
 - View all registered students.
+- Search students by name, email or phone.
 - Update student information.
 - Delete student records.
-- Search students by name or email.
+- Validate required fields and duplicate email addresses.
 
 ### 3. Course Management
 - Add new courses.
 - View available courses.
-- Edit course details.
+- Update course details.
 - Delete courses.
+- Validate duplicate course names and codes.
 
 ### 4. Result Management
-- Add student examination results.
-- View academic results.
-- Update result information.
+- Add academic results for students.
+- View and update results.
 - Delete result records.
-- Automatically calculate grades based on marks.
+- Validate marks and total marks.
+- Calculate grades based on configured grading rules.
 
 ### 5. Dashboard
-- Display total number of students.
-- Display total number of courses.
-- Display total number of results.
-- Quick navigation to different management modules.
+- Display total students.
+- Display total courses.
+- Display total results and enrollments.
+- Show academic performance statistics.
+- Present grade and course-related analytics.
 
-### 6. User Interface
-- Clean and modern dashboard.
-- Responsive layout.
-- Easy navigation.
-- Interactive forms and validation.
-- Search and confirmation features.
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Java 26 | Core programming language |
+| Spring Boot | Backend application framework |
+| Spring MVC | Web request handling |
+| Spring Data JPA | Database operations |
+| Hibernate | ORM |
+| MySQL | Relational database |
+| Spring Security | Authentication and authorization |
+| Thymeleaf | Server-side templates |
+| HTML5 | Web page structure |
+| CSS3 | Styling and responsive layout |
+| JavaScript | Frontend interactions |
+| Maven | Dependency and build management |
+| JUnit 5 | Unit testing |
+| Mockito | Mock-based testing |
 
 ## Project Structure
 
@@ -80,31 +70,29 @@ The application uses Spring Boot for backend development, Thymeleaf for server-s
 yuainternataske3/
 │
 ├── src/
-│   ├── main/
-│   │   ├── java/com/yuva/studentportal/
-│   │   │   ├── config/
-│   │   │   ├── controller/
-│   │   │   ├── entity/
-│   │   │   ├── repository/
-│   │   │   ├── service/
-│   │   │   └── YuvaInternTask3Application.java
-│   │   │
-│   │   └── resources/
-│   │       ├── templates/
-│   │       │   ├── students/
-│   │       │   ├── courses/
-│   │       │   ├── results/
-│   │       │   ├── login.html
-│   │       │   └── dashboard.html
-│   │       │
-│   │       ├── static/
-│   │       │   ├── css/
-│   │       │   ├── js/
-│   │       │   └── images/
-│   │       │
-│   │       └── application.properties
-│   │
-│   └── test/
+│   └── main/
+│       ├── java/com/yuva/studentportal/
+│       │   ├── config/
+│       │   ├── controller/
+│       │   ├── entity/
+│       │   ├── repository/
+│       │   ├── service/
+│       │   └── YuvaInternTask3Application.java
+│       │
+│       └── resources/
+│           ├── static/
+│           │   ├── css/
+│           │   ├── js/
+│           │   └── images/
+│           │
+│           ├── templates/
+│           │   ├── students/
+│           │   ├── courses/
+│           │   ├── results/
+│           │   ├── login.html
+│           │   └── dashboard.html
+│           │
+│           └── application.properties
 │
 ├── pom.xml
 └── README.md
@@ -112,25 +100,18 @@ yuainternataske3/
 
 ## Database Configuration
 
-The application uses MySQL.
-
-### Step 1: Create Database
-
-Execute the following SQL command in MySQL Workbench:
+Create the MySQL database:
 
 ```sql
 CREATE DATABASE yuva_student_portal;
 ```
 
-### Step 2: Configure application.properties
-
-Update the database credentials in:
+Configure your database credentials in:
 
 `src/main/resources/application.properties`
 
 ```properties
 spring.application.name=Yuva-Student-Management-Portal
-
 server.port=8080
 
 spring.datasource.url=jdbc:mysql://localhost:3306/yuva_student_portal
@@ -145,31 +126,16 @@ spring.thymeleaf.cache=false
 server.error.include-message=always
 ```
 
-Replace `YOUR_MYSQL_PASSWORD` with your local MySQL password.
+Replace `YOUR_MYSQL_PASSWORD` with your local MySQL password. Do not commit actual database credentials to GitHub.
 
-Hibernate automatically creates and updates the required database tables based on the entity classes.
-
-## Admin Login
-
-The application initializes an administrator account automatically if it does not already exist.
-
-| Field | Value |
-|---|---|
-| Username | Admin |
-| Password | Admin123 |
-
-**Note:** These are development credentials. Change the password before deploying the application.
-
-## How to Run the Project
+## Installation and Execution
 
 ### Prerequisites
 
-Make sure the following software is installed:
-
 - Java JDK 26
-- IntelliJ IDEA
 - MySQL Server
-- Apache Maven
+- IntelliJ IDEA or another Java IDE
+- Maven
 
 ### Steps
 
@@ -185,7 +151,7 @@ Open the project folder in IntelliJ IDEA.
 
 **3. Configure MySQL**
 
-Create the database and update the credentials in `application.properties`.
+Create the database and update the database credentials in `application.properties`.
 
 **4. Build the project**
 
@@ -199,49 +165,101 @@ mvn clean install
 mvn spring-boot:run
 ```
 
-Alternatively, run `YuvaInternTask3Application.java` directly from IntelliJ IDEA.
+Alternatively, run `YuvaInternTask3Application.java` from IntelliJ IDEA.
 
 **6. Open the application**
 
-Visit:
-
 ```text
-http://localhost:8080
+http://localhost:8080/
 ```
 
-Log in using the administrator credentials.
+Login page:
 
-## Application Modules
+```text
+http://localhost:8080/login
+```
 
-| Module | Operations |
+## Administrator Login
+
+For the locally initialized development account:
+
+| Field | Value |
 |---|---|
-| Admin | Login and Logout |
-| Students | Add, View, Edit, Delete, Search |
-| Courses | Add, View, Edit, Delete |
-| Results | Add, View, Edit, Delete |
-| Dashboard | Statistics and Navigation |
+| Username | Admin |
+| Password | Admin123 |
+
+Change the default password before deployment. Do not use development credentials in production.
+
+## Testing and Quality Assurance – Task 4
+
+The existing EDUSPHERE application is evaluated through a structured testing process.
+
+### Testing Types
+
+1. **Unit Testing:** Tests individual service methods and business logic.
+2. **Integration Testing:** Verifies communication between controllers, services, repositories and MySQL.
+3. **System Testing:** Tests complete application workflows.
+4. **User Acceptance Testing:** Evaluates whether the portal meets administrator requirements.
+5. **Functional Testing:** Checks student, course, result and authentication features.
+6. **Negative and Boundary Testing:** Checks invalid inputs, missing values and edge cases.
+7. **Security Testing:** Checks authentication, protected routes and password handling.
+8. **Usability Testing:** Evaluates navigation, forms and responsive layout.
+9. **Performance Testing:** Evaluates response time and application behaviour under representative workloads.
+10. **Regression Testing:** Ensures existing features continue working after code changes.
+
+### Test Documentation
+
+The Testing and Quality Assurance report covers:
+
+- Test plan and test objectives.
+- Test case design and execution.
+- Test case life cycle.
+- Unit and integration test scenarios.
+- Functional and negative test cases.
+- System and UAT scenarios.
+- Defect life cycle and severity classification.
+- Debugging and code review practices.
+- Test execution summary.
+
+Test results should be recorded after actual execution.
 
 ## Future Enhancements
 
-- Student course enrollment management.
-- Advanced search and filtering.
-- Student profile management.
-- Export academic reports to PDF and Excel.
-- Improved role-based access control.
-- Enhanced dashboard analytics.
+- Student self-service login.
+- Attendance management.
+- Course enrollment interface.
+- PDF result reports.
+- Email notifications.
+- Role-based access for multiple administrators.
+- Cloud deployment and automated CI/CD.
+- Expanded automated test coverage.
 
-## Internship Details
+## Learning Outcomes
 
-**Internship:** Yuva Internship
+Through this project, the development and QA phases provide practical experience in:
 
-**Task:** Task 3 – Student Management Portal
+- Java-based web application development.
+- Spring Boot and MVC architecture.
+- Database design and CRUD operations.
+- Authentication and application security.
+- Software testing methodologies.
+- Debugging and defect management.
+- Test documentation and quality assurance.
 
-**Project Type:** Full Stack Web Application
+## Author
 
-**Developer:** Ved Dangat
+**Ved Dangat**
 
-## Conclusion
+B.Tech – Computer Science and Engineering
 
-The Yuva Student Management Portal demonstrates the practical implementation of Java-based full-stack web development using Spring Boot, Spring MVC, Spring Data JPA, Thymeleaf, Spring Security, and MySQL.
+MIT World Peace University, Pune
 
-The project provides a centralized platform for managing student records, courses, and academic results efficiently.
+## Internship
+
+**Yuva Internship Program**
+
+Project: Student Management Portal – EDUSPHERE
+
+## License
+
+This project was developed for educational and internship purposes.
