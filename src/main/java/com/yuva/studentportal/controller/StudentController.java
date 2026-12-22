@@ -18,16 +18,18 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-    // Display all students and search students
+    // Display all students or search results
     @GetMapping
     public String listStudents(
             @RequestParam(required = false, defaultValue = "") String keyword,
             Model model) {
 
-        if (keyword.trim().isEmpty()) {
-            model.addAttribute("students", studentService.getAllStudents());
+        if (keyword.isBlank()) {
+            model.addAttribute("students",
+                    studentService.getAllStudents());
         } else {
-            model.addAttribute("students", studentService.searchStudents(keyword));
+            model.addAttribute("students",
+                    studentService.searchStudents(keyword.trim()));
         }
 
         model.addAttribute("keyword", keyword);
@@ -51,21 +53,16 @@ public class StudentController {
             RedirectAttributes redirectAttributes) {
 
         try {
-            boolean isNewStudent = student.getId() == null;
+            boolean isNew = student.getId() == null;
 
             studentService.saveStudent(student);
 
-            if (isNewStudent) {
-                redirectAttributes.addFlashAttribute(
-                        "successMessage",
-                        "Student added successfully!"
-                );
-            } else {
-                redirectAttributes.addFlashAttribute(
-                        "successMessage",
-                        "Student updated successfully!"
-                );
-            }
+            redirectAttributes.addFlashAttribute(
+                    "successMessage",
+                    isNew
+                            ? "Student added successfully!"
+                            : "Student updated successfully!"
+            );
 
             return "redirect:/students";
 
@@ -78,9 +75,9 @@ public class StudentController {
 
             if (student.getId() == null) {
                 return "redirect:/students/add";
-            } else {
-                return "redirect:/students/edit/" + student.getId();
             }
+
+            return "redirect:/students/edit/" + student.getId();
         }
     }
 
@@ -88,16 +85,21 @@ public class StudentController {
     @GetMapping("/edit/{id}")
     public String editStudent(
             @PathVariable Long id,
-            Model model) {
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
-        Student student = studentService.getStudentById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Student not found!")
-                );
-
-        model.addAttribute("student", student);
-
-        return "students/student-form";
+        return studentService.getStudentById(id)
+                .map(student -> {
+                    model.addAttribute("student", student);
+                    return "students/student-form";
+                })
+                .orElseGet(() -> {
+                    redirectAttributes.addFlashAttribute(
+                            "errorMessage",
+                            "Student not found!"
+                    );
+                    return "redirect:/students";
+                });
     }
 
     // Delete student

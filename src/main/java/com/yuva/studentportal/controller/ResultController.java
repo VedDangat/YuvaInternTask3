@@ -17,59 +17,62 @@ public class ResultController {
     private final ResultService resultService;
     private final StudentService studentService;
 
-    public ResultController(ResultService resultService,
-                            StudentService studentService) {
+    public ResultController(
+            ResultService resultService,
+            StudentService studentService) {
 
         this.resultService = resultService;
         this.studentService = studentService;
     }
 
-
     // Display all results
     @GetMapping
     public String listResults(Model model) {
 
-        model.addAttribute("results", resultService.getAllResults());
+        model.addAttribute(
+                "results",
+                resultService.getAllResults()
+        );
 
         return "results/result-list";
     }
-
 
     // Display add result form
     @GetMapping("/add")
     public String addResultForm(Model model) {
 
         model.addAttribute("result", new Result());
-        model.addAttribute("students", studentService.getAllStudents());
+        model.addAttribute(
+                "students",
+                studentService.getAllStudents()
+        );
 
         return "results/result-form";
     }
 
-
     // Save or update result
     @PostMapping("/save")
     public String saveResult(
-            @ModelAttribute Result result,
+            @ModelAttribute("result") Result result,
             @RequestParam Long studentId,
             RedirectAttributes redirectAttributes) {
 
         try {
-
-            boolean isNewResult = result.getId() == null;
-
             Student student = studentService.getStudentById(studentId)
                     .orElseThrow(() ->
-                            new IllegalArgumentException("Student not found!")
+                            new IllegalArgumentException("Selected student not found!")
                     );
 
             result.setStudent(student);
+
+            boolean isNew = result.getId() == null;
 
             resultService.saveResult(result);
 
             redirectAttributes.addFlashAttribute(
                     "successMessage",
-                    isNewResult
-                            ? "Result added successfully!"
+                    isNew
+                            ? "Result saved successfully!"
                             : "Result updated successfully!"
             );
 
@@ -82,37 +85,46 @@ public class ResultController {
                     exception.getMessage()
             );
 
-            return result.getId() == null
-                    ? "redirect:/results/add"
-                    : "redirect:/results/edit/" + result.getId();
+            if (result.getId() == null) {
+                return "redirect:/results/add";
+            }
+
+            return "redirect:/results/edit/" + result.getId();
         }
     }
 
-
     // Display edit result form
     @GetMapping("/edit/{id}")
-    public String editResult(@PathVariable Long id, Model model) {
+    public String editResult(
+            @PathVariable Long id,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
-        Result result = resultService.getResultById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Result not found!")
-                );
-
-        model.addAttribute("result", result);
-        model.addAttribute("students", studentService.getAllStudents());
-
-        return "results/result-form";
+        return resultService.getResultById(id)
+                .map(result -> {
+                    model.addAttribute("result", result);
+                    model.addAttribute(
+                            "students",
+                            studentService.getAllStudents()
+                    );
+                    return "results/result-form";
+                })
+                .orElseGet(() -> {
+                    redirectAttributes.addFlashAttribute(
+                            "errorMessage",
+                            "Result not found!"
+                    );
+                    return "redirect:/results";
+                });
     }
 
-
-    // Delete result using POST
+    // Delete result
     @PostMapping("/delete/{id}")
     public String deleteResult(
             @PathVariable Long id,
             RedirectAttributes redirectAttributes) {
 
         try {
-
             resultService.deleteResult(id);
 
             redirectAttributes.addFlashAttribute(
@@ -130,5 +142,4 @@ public class ResultController {
 
         return "redirect:/results";
     }
-
 }
