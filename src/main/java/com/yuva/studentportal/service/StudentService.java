@@ -1,3 +1,4 @@
+
 package com.yuva.studentportal.service;
 
 import com.yuva.studentportal.entity.Student;
@@ -24,13 +25,14 @@ public class StudentService {
         return studentRepository.findAll();
     }
 
-    // Search students by name or email
+    // Search students by name, email or phone
     public List<Student> searchStudents(String keyword) {
 
-        return studentRepository
-                .findByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(
-                        keyword, keyword
-                );
+        if (keyword == null || keyword.isBlank()) {
+            return getAllStudents();
+        }
+
+        return studentRepository.searchStudents(keyword.trim());
     }
 
     // Find student by ID
@@ -54,6 +56,9 @@ public class StudentService {
                     "Student email is required."
             );
         }
+
+        student.setName(student.getName().trim());
+        student.setEmail(student.getEmail().trim());
 
         Optional<Student> existingStudent =
                 studentRepository.findByEmail(student.getEmail());
